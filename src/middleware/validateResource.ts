@@ -11,15 +11,6 @@ type RequestSchema = z.ZodType<{
 
 // The following validation middleware acts like a security checkpoint between the client and our API. Before our application processes a request, it checks whether the incoming data has the expected structure and types. 
 const validate = <T extends RequestSchema> (schema: T) => (req: Request, res: Response, next: NextFunction) => {
-    // try {
-    //     schema.parse({
-    //         body: req.body,
-    //         query: req.query,
-    //         params: req.params
-    //     })
-    // } catch (e:any) {
-    //     return res.status(400).send(e.errors);
-    // }
 
     const result = schema.safeParse({
         body: req.body,
@@ -35,7 +26,7 @@ const validate = <T extends RequestSchema> (schema: T) => (req: Request, res: Re
         });
     }
 
-    const data = result.data as z.infer<T>;
+    const data = result.data;  // const data = result.data as z.infer<T>    this is rundant, because ts can already infer the data type
 
     if (data.body !== undefined){
         req.body = data.body;

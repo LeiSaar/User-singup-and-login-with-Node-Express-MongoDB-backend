@@ -22,4 +22,10 @@ export const createUserSchema = z.object({
     }), 
 });
 
+// Zod schemas exist at runtime, but TypeScript interfaces and types are compile-time constructs
+
 export type CreateUserInput = z.infer<typeof createUserSchema>;  // z.infer extracts the Typescript type represented by a zod schema
+
+
+// note: although we have created userSchema in user.models.ts, it was created with Mongoose to define database document structure, when interacting with MongoDB
+// Zod schema validates incoming data, when receiving API requests, which checks user input and business validation

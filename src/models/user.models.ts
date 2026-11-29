@@ -59,5 +59,6 @@ userSchema.methods.comparePassword = async function(candidatePassword: string) :
 };
 
 const Usermodel = mongoose.model("User", userSchema);
+// Mongoose normally converts "User" into the collection name: "users", because mongoose generally lowercases and pluralizes model names
 
 export default Usermodel;
