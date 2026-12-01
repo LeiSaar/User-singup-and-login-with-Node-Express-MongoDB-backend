@@ -1,12 +1,12 @@
 import SessionModel from "../models/session.models.js";
 import type { SessionDocument } from "../models/session.models.js";
-import type {QueryFilter, UpdateQuery} from "mongoose";
+import type {QueryFilter, Types, UpdateQuery} from "mongoose";
 import { signJwt, verifyJwt } from "../utils/jwt.utils.js";
 import lodash from "lodash";
 import config from "config";
 import { findUser } from "./user.service.js";
 
-export async function createSession(userId: string, userAgent: string){
+export async function createSession(userId: Types.ObjectId, userAgent: string){
     const session = await SessionModel.create({user: userId, userAgent});
     return session.toJSON();
 }
